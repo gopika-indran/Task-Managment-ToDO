@@ -1,0 +1,13 @@
+rules_version = '2';
+
+// Example rules for local/dev testing (open read/write). Since this build
+// does not include Firebase Authentication (listed as an optional bonus),
+// lock these down before shipping to production — e.g. require
+// `request.auth != null` and scope documents per-user.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /tasks/{taskId} {
+      allow read, write: if true;
+    }
+  }
+}
