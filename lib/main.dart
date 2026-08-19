@@ -14,10 +14,6 @@ import 'theme/app_theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Firebase must be reachable-or-not gracefully: if init fails (e.g. no
-  // internet on first launch), the app still boots and runs fully offline
-  // off local storage. Firestore calls made later will simply fail and be
-  // retried by SyncService once connectivity returns.
   try {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
@@ -52,8 +48,6 @@ class TaskManagerApp extends StatelessWidget {
   }
 }
 
-/// Waits for [TaskProvider] to finish its initial local-storage load, then
-/// routes to onboarding (first launch) or straight into the app.
 class _RootRouter extends StatelessWidget {
   const _RootRouter();
 
@@ -66,8 +60,6 @@ class _RootRouter extends StatelessWidget {
         body: Center(child: CircularProgressIndicator()),
       );
     }
-    // loaded / empty / error all fall through here — TaskListScreen already
-    // renders its own ErrorStateView with a retry button for the error case.
     return provider.hasSeenOnboarding ? const MainShell() : const OnboardingScreen();
   }
 }
