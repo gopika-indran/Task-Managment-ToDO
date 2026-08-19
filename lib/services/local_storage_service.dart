@@ -2,10 +2,6 @@ import 'package:hive_flutter/hive_flutter.dart';
 import '../models/task.dart';
 import '../models/enums.dart';
 
-/// Wraps all local persistence (Hive) so the rest of the app never touches
-/// Hive APIs directly. This is the app's single source of truth for what's
-/// shown on screen — the UI always reads from here, and Firestore only
-/// updates the UI indirectly by writing back into this store.
 class LocalStorageService {
   static const String _boxName = 'tasks_box';
   static const String _settingsBoxName = 'settings_box';
@@ -47,8 +43,6 @@ class LocalStorageService {
 
   Task? getTask(String id) => _box.get(id);
 
-  /// Tasks that still need to be pushed to Firestore (created/edited/deleted
-  /// while offline, or that failed to sync last time).
   List<Task> getUnsyncedTasks() {
     return _box.values
         .where((t) =>
