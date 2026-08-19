@@ -9,9 +9,6 @@ import '../services/sync_service.dart';
 
 enum ScreenState { loading, loaded, empty, error }
 
-/// Single source of truth for the UI. Owns all business logic — filtering,
-/// sorting, searching, CRUD, and sync orchestration — so screens only ever
-/// read state and call methods here, never touch Hive/Firestore directly.
 class TaskProvider extends ChangeNotifier {
   final LocalStorageService _localStorage;
   final FirestoreService _firestoreService;
@@ -43,7 +40,6 @@ class TaskProvider extends ChangeNotifier {
     );
   }
 
-  // ---- Getters consumed by the UI ----
   ScreenState get screenState => _screenState;
   String? get errorMessage => _errorMessage;
   TaskFilter get filter => _filter;
@@ -101,7 +97,6 @@ class TaskProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // ---- CRUD ----
 
   Future<void> createTask({
     required String title,
@@ -190,7 +185,6 @@ class TaskProvider extends ChangeNotifier {
 
   Task? getTaskById(String id) => _localStorage.getTask(id);
 
-  // ---- Search / filter / sort (all local, no Firestore calls) ----
 
   void setSearchQuery(String query) {
     _searchQuery = query;
@@ -241,8 +235,6 @@ class TaskProvider extends ChangeNotifier {
     return list;
   }
 
-  /// Non-mutating preview used by the search screen while the user is
-  /// still typing / picking filters, before they hit "Apply".
   List<Task> searchPreview(String query, TaskFilter filter) {
     Iterable<Task> result = _tasks.where((t) => t.syncStatus != SyncStatus.pendingDelete);
 
