@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Central design tokens for the warm-orange "Task Manager" UI.
 class AppColors {
   static const Color primary = Color(0xFFFF7A1A);
   static const Color primaryDark = Color(0xFFE8650A);
