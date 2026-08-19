@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
-/// "You're Offline" banner shown at the top of the task list while
-/// the device has no connectivity — light amber card with a dismiss (x).
 class OfflineBanner extends StatelessWidget {
   final VoidCallback? onDismiss;
 
@@ -47,7 +45,6 @@ class OfflineBanner extends StatelessWidget {
   }
 }
 
-/// Green "Syncing..." banner shown while pending changes are being pushed.
 class SyncingBanner extends StatelessWidget {
   final int synced;
   final int total;
@@ -89,7 +86,6 @@ class SyncingBanner extends StatelessWidget {
   }
 }
 
-/// Thin footer strip shown when there are local changes waiting to sync.
 class SyncPendingFooter extends StatelessWidget {
   const SyncPendingFooter({super.key});
 
