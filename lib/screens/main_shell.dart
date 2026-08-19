@@ -5,8 +5,6 @@ import 'placeholder/settings_screen.dart';
 import 'search/search_screen.dart';
 import 'task_list/task_list_screen.dart';
 
-/// Owns the bottom navigation bar (Home / Search / Add / Tasks / Profile)
-/// matching the reference UI, and swaps between the top-level tabs.
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
 
@@ -15,9 +13,8 @@ class MainShell extends StatefulWidget {
 }
 
 class _MainShellState extends State<MainShell> {
-  // 0 = Home/Tasks (they share the same screen), 1 = Profile.
   int _tabIndex = 0;
-  int _highlighted = 0; // 0 Home, 1 Search(unused), 2 Add(unused), 3 Tasks, 4 Profile
+  int _highlighted = 0; 
 
   static const _tabs = [
     TaskListScreen(),
