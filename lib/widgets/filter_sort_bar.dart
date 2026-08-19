@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import '../models/enums.dart';
 import '../theme/app_theme.dart';
 
-/// Pill-style filter chips for All / Pending / Completed, plus a trailing
-/// filter (tune) icon button — matches the reference task-list header.
 class FilterSegmentedBar extends StatelessWidget {
   final TaskFilter selected;
   final ValueChanged<TaskFilter> onChanged;
@@ -58,8 +56,6 @@ class FilterSegmentedBar extends StatelessWidget {
   }
 }
 
-/// Sort trigger button (opens the filter/sort bottom sheet from the search
-/// screen). Kept here for reuse.
 class SortIconButton extends StatelessWidget {
   final VoidCallback onTap;
   const SortIconButton({super.key, required this.onTap});
