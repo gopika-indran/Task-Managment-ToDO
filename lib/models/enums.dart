@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
-/// Priority levels for a task.
-/// Stored as the enum index in Hive/Firestore, so DO NOT reorder existing
-/// values — only append new ones at the end.
 enum TaskPriority {
   low,
   medium,
@@ -68,7 +65,6 @@ enum TaskPriority {
   }
 }
 
-/// Filter options for the task list.
 enum TaskFilter {
   all,
   completed,
@@ -86,7 +82,6 @@ enum TaskFilter {
   }
 }
 
-/// Sort options for the task list.
 enum TaskSort {
   dueDate,
   priorityHighToLow,
@@ -104,8 +99,6 @@ enum TaskSort {
   }
 }
 
-/// Local sync status of a task record, used to drive the sync indicator
-/// and decide what needs to be pushed to Firestore.
 enum SyncStatus {
   synced,
   pendingCreate,
