@@ -1,9 +1,6 @@
 import 'dart:async';
 import 'package:connectivity_plus/connectivity_plus.dart';
 
-/// Exposes a simple bool online/offline stream + current-value getter on
-/// top of connectivity_plus, so the rest of the app doesn't need to know
-/// about ConnectivityResult lists.
 class ConnectivityService {
   final Connectivity _connectivity = Connectivity();
   final StreamController<bool> _controller = StreamController<bool>.broadcast();
