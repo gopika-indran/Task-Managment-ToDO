@@ -6,7 +6,6 @@ import '../../models/task.dart';
 import '../../providers/task_provider.dart';
 import '../../theme/app_theme.dart';
 
-/// Handles both create and edit flows. Pass [existingTask] to edit.
 class AddEditTaskScreen extends StatefulWidget {
   final Task? existingTask;
 
