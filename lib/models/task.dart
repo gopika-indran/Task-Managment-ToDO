@@ -1,16 +1,6 @@
 import 'package:hive/hive.dart';
 import 'enums.dart';
 
-/// Core Task model shared by Firestore, Hive, and the UI layer.
-///
-/// [id] is a client-generated UUID so it can be created offline and later
-/// pushed to Firestore using the same document id (no server round-trip
-/// needed before the task can be shown/edited locally).
-///
-/// [syncStatus] and [updatedAt] are local-only bookkeeping fields used by
-/// [SyncService] to decide what to push and to resolve conflicts with a
-/// simple last-write-wins strategy. They are intentionally excluded from
-/// [toFirestoreJson] since Firestore doesn't need to know about them.
 class Task {
   final String id;
   String title;
@@ -61,7 +51,6 @@ class Task {
     );
   }
 
-  /// Used when writing to Firestore. Local-only fields are omitted.
   Map<String, dynamic> toFirestoreJson() {
     return {
       'title': title,
@@ -75,7 +64,6 @@ class Task {
     };
   }
 
-  /// Builds a Task from a Firestore document snapshot's data + id.
   factory Task.fromFirestoreJson(Map<String, dynamic> json, String id) {
     return Task(
       id: id,
@@ -96,7 +84,6 @@ class Task {
     );
   }
 
-  /// Generic JSON round-trip (used for debugging / potential export).
   Map<String, dynamic> toJson() => {
         'id': id,
         ...toFirestoreJson(),
@@ -113,8 +100,6 @@ class Task {
   }
 }
 
-/// Hand-written Hive adapter (avoids needing build_runner/code generation).
-/// typeId 0 is reserved for [Task] — keep it stable across app versions.
 class TaskAdapter extends TypeAdapter<Task> {
   @override
   final int typeId = 0;
