@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
-/// Small pill shown in the app bar communicating current connectivity /
-/// sync state: syncing, online (synced), or offline.
 class SyncIndicator extends StatelessWidget {
   final bool isOnline;
   final bool isSyncing;
